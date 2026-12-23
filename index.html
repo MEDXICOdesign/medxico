@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Medxico</title>
-<meta name="claude:search" content="Página de inicio de Medxico, plataforma abierta de recursos clínicos para residentes de medicina. Se descargan protocolos con su estado de revisión, se calcula la PaFi con la gravedad de Berlín, se prueba un generador de abordajes clínicos con IA en tres idiomas y se solicita una plaza fundadora. Tonos azules claros, con una gran hélice de ADN. Web, landing, biblioteca de protocolos.">
+<meta name="claude:search" content="Página de inicio de Medxico, plataforma abierta de recursos clínicos para residentes de medicina, en español, catalán, francés e inglés. Se descarga un protocolo, se calcula la PaFi con la gravedad de Berlín, se accede a Elna Health y se pide una plaza fundadora. Tonos azules claros, con una gran hélice de ADN. Web, landing, calculadora.">
 <meta name="description" content="Protocolos clínicos abiertos para residentes, en tres niveles de recursos: completo, intermedio y campo.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -25,12 +25,12 @@ a{color:var(--deep)}button,input,textarea{font:inherit;color:inherit}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 nav svg{height:44px;width:auto;display:block;color:var(--ink)}
-nav div{display:flex;gap:4px}nav div a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-@media(max-width:560px){nav div a:nth-child(2){display:none}nav div a{padding:0 7px}nav svg{height:36px}}
+nav div{display:flex;gap:4px;margin-left:auto}#lang{min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;padding:0 6px}nav div a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:560px){nav div a:nth-child(2){display:none}nav div a{padding:0 5px;font-size:14px}#lang{padding:0 2px;flex:none;width:54px}nav{gap:6px}nav svg{height:29px}}
 </style>
 <nav><a href="#inicio" aria-label="Medxico, inicio">
 <svg viewBox="85 65 1000 318" role="img" aria-label="Medxico"><g font-family="'Arial Black',Archivo,Arial,sans-serif" font-weight="900" font-size="188" fill="#20B296" letter-spacing="-2"><text x="97" y="292">MED</text><text x="661" y="292">ICO</text></g><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M653 107H505M636 146H521M524 297H634M506 336H652"/></g><g fill="none" stroke-linecap="round" stroke-width="10"><path d="M506 76.5C491 116 535 170 579 224S666 332 652 371.5" stroke="#20B296"/><path d="M652 76.5C681 156 477 292 506 371.5" stroke="#E1386C"/></g></svg></a>
-<div><a href="#protocolos">Protocolos</a><a href="#generador">Generador</a><a href="#pafi">PaFi</a><a href="#unete">Únete</a></div></nav>
+<div><a href="#protocolos" data-t="n_p">Protocolos</a><a href="#ia" data-t="n_ia"></a><a href="#pafi">PaFi</a><a href="#unete" data-t="n_u">Únete</a></div><select id="lang" aria-label="Idioma / Language"><option value="es">ES</option><option value="ca">CA</option><option value="fr">FR</option><option value="en">EN</option></select></nav>
 
 <style>
 .hero{background:linear-gradient(#b9e0ff,#eef8ff);color:#0a2540;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -40,10 +40,10 @@ nav div{display:flex;gap:4px}nav div a{display:flex;align-items:center;min-heigh
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}#hel{max-height:330px}}
 </style>
 <header class="band hero" id="inicio"><div class="in"><div>
-<h1>Protocolos para el hospital que tienes, no para el ideal</h1>
-<p class="lead">Recursos clínicos abiertos, escritos por residentes. Explican qué hacer con todo el material, con parte de él y con casi nada.</p>
-<div class="cta"><a class="btn" href="#protocolos">Ver el protocolo</a><a class="btn b" href="#generador">Probar el generador</a></div>
-</div><svg id="hel" viewBox="0 0 520 400" role="img" aria-label="Hélice de ADN con tres peldaños: UCI completa, hospital intermedio y campo"></svg></div></header>
+<h1 data-t="h1">Protocolos para el hospital que tienes, no para el ideal</h1>
+<p class="lead" data-t="lead">Recursos clínicos abiertos, escritos por residentes. Explican qué hacer con todo el material, con parte de él y con casi nada.</p>
+<div class="cta"><a class="btn" href="#protocolos" data-t="c1">Ver el protocolo</a><a class="btn b" href="#pafi" data-t="c2"></a></div>
+</div><svg id="hel" viewBox="0 0 520 400" role="img"></svg></div></header>
 
 <style>
 .pro{display:grid;max-width:640px;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px}@media(max-width:700px){.pro{grid-template-columns:minmax(0,1fr)}}
@@ -52,13 +52,13 @@ nav div{display:flex;gap:4px}nav div a{display:flex;align-items:center;min-heigh
 .prep{display:flex;flex-wrap:wrap;gap:8px 28px;list-style:none;padding:0;margin:12px 0 0;font-weight:500}
 </style>
 <section class="band" id="protocolos"><div class="in">
-<h2>Un protocolo listo para leer y criticar</h2>
-<p class="lead">Es un borrador público: está escrito, pero el Comité Científico de Medxico todavía no lo ha revisado. No sustituye el protocolo de tu centro.</p>
+<h2 data-t="p_h">Un protocolo listo para leer y criticar</h2>
+<p class="lead" data-t="p_p">Es un borrador público: está escrito, pero el Comité Científico de Medxico todavía no lo ha revisado. No sustituye el protocolo de tu centro.</p>
 <div class="pro">
-<article><h3>Saturación venosa y fórmula de Fick</h3><p>DO₂, VO₂, extracción, ΔpCO₂ y patrones según el tipo de shock.</p><p class="note">Español · versión 1.0, 30 de julio de 2026</p><p class="est">Pendiente de revisión</p><a class="btn" href="protocols/Formula_Saturacion_Venosa.pdf" target="_blank" rel="noopener">Abrir PDF</a></article>
+<article><h3 data-t="f_h">Saturación venosa y fórmula de Fick</h3><p data-t="f_p">DO₂, VO₂, extracción, ΔpCO₂ y patrones según el tipo de shock.</p><p class="note" data-t="f_v">Español · versión 1.0, 30 de julio de 2026</p><p class="est" data-t="f_e">Pendiente de revisión</p><a class="btn" href="protocols/Formula_Saturacion_Venosa.pdf" target="_blank" rel="noopener" data-t="pdf">Abrir PDF</a></article>
 </div>
-<h3 style="margin-top:34px">En preparación</h3>
-<ul class="prep"><li>Vía aérea</li><li>Shock séptico</li><li>Ventilación protectora en el SDRA</li><li>Fracaso renal y técnicas continuas</li><li>Fórmula Bellvitge de peso ideal</li><li>Medicina humanitaria</li></ul>
+<h3 style="margin-top:34px" data-t="pr">En preparación</h3>
+<ul class="prep" id="prep"></ul>
 </div></section>
 
 <style>
@@ -69,35 +69,26 @@ nav div{display:flex;gap:4px}nav div a{display:flex;align-items:center;min-heigh
 .ctl{display:grid;gap:18px;align-content:center}.paso{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;margin-top:6px}.paso button{min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--soft);font-size:24px;font-weight:800;cursor:pointer}.paso input,#alt{width:100%;min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--bg);text-align:center;font-size:20px;font-weight:600}#alt{margin-top:6px}
 </style>
 <section class="band" id="pafi" style="padding-top:0"><div class="in">
-<h2>Calculadora PaFi</h2>
-<p class="lead">PaO₂ dividida entre FiO₂, con los puntos de corte de la definición de Berlín.</p>
+<h2 data-t="c_h">Calculadora PaFi</h2>
+<p class="lead" data-t="c_p">PaO₂ dividida entre FiO₂, con los puntos de corte de la definición de Berlín.</p>
 <div class="g"><div class="mon"><p>PaO₂/FiO₂ <span id="pcor"></span></p><output id="pv" for="pa fi alt">160</output><p><strong id="pb"></strong></p><div class="reg" aria-hidden="true"><i style="background:#ff7a7a"></i><i style="background:#ffa45c"></i><i style="background:#ffd54a"></i><i style="background:#8fd0ff"></i><u id="pm"></u></div><div class="cor" aria-hidden="true"><span>100</span><span>200</span><span>300</span></div></div>
 <div class="ctl">
-<div><label for="pa">PaO₂, en mmHg</label><div class="paso"><button type="button" data-f="pa" data-d="-5" aria-label="Bajar PaO₂">−</button><input id="pa" inputmode="decimal" value="80"><button type="button" data-f="pa" data-d="5" aria-label="Subir PaO₂">+</button></div></div>
-<div><label for="fi">FiO₂, en %</label><div class="paso"><button type="button" data-f="fi" data-d="-5" aria-label="Bajar FiO₂">−</button><input id="fi" inputmode="decimal" value="50"><button type="button" data-f="fi" data-d="5" aria-label="Subir FiO₂">+</button></div></div>
-<div><label for="alt">Altitud, en metros (opcional)</label><input id="alt" inputmode="numeric" placeholder="Solo si supera los 1.000 m"></div>
+<div><label for="pa" data-t="c_pa">PaO₂, en mmHg</label><div class="paso"><button type="button" data-f="pa" data-d="-5" aria-label="Bajar PaO₂">−</button><input id="pa" inputmode="decimal" value="80"><button type="button" data-f="pa" data-d="5" aria-label="Subir PaO₂">+</button></div></div>
+<div><label for="fi" data-t="c_fi">FiO₂, en %</label><div class="paso"><button type="button" data-f="fi" data-d="-5" aria-label="Bajar FiO₂">−</button><input id="fi" inputmode="decimal" value="50"><button type="button" data-f="fi" data-d="5" aria-label="Subir FiO₂">+</button></div></div>
+<div><label for="alt" data-t="c_al">Altitud, en metros (opcional)</label><input id="alt" inputmode="numeric" ></div>
 </div></div>
-<p class="note" style="margin-top:20px"><b class="est">Un número no diagnostica un SDRA.</b> Berlín exige además inicio en una semana o menos, opacidades bilaterales, edema no explicado del todo por causa cardíaca o sobrecarga, y PEEP o CPAP de al menos 5 cmH₂O. La definición global de 2024 admite también oxígeno nasal de alto flujo desde 30 L/min y SpO₂/FiO₂.</p>
-<p class="note" style="margin-top:10px">Los puntos de corte son iguales en mujeres y hombres, pero la ventilación recibida no: en LUNG SAFE, ellas recibieron volúmenes por kilo más altos [3]. Calcula el volumen con la talla medida.</p>
-<details class="note" style="margin-top:12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600">Fuentes y corrección por altitud</summary><ol style="padding-left:1.3em"><li>ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, Thompson BT, et al. Acute respiratory distress syndrome: the Berlin Definition. JAMA. 2012;307(23):2526-33. PMID: 22797452.</li><li>Matthay MA, Arabi Y, Arroliga AC, et al. A New Global Definition of Acute Respiratory Distress Syndrome. Am J Respir Crit Care Med. 2024;209(1):37-47. PMID: 37487152.</li><li>McNicholas BA, Madotto F, Pham T, et al. Demographics, management and outcome of females and males with acute respiratory distress syndrome in the LUNG SAFE prospective cohort study. Eur Respir J. 2019;54(4):1900609. PMID: 31346004.</li></ol><p>Por encima de 1.000 m, Berlín multiplica la PaFi por la presión barométrica dividida entre 760. Aquí la presión se estima a partir de la altitud con la atmósfera estándar; la medida en tu centro es más fiable.</p></details>
+<p class="note" style="margin-top:20px"><b class="est" data-t="c_a">Un número no diagnostica un SDRA.</b> <span data-t="c_n">Berlín exige además inicio en una semana o menos, opacidades bilaterales, edema no explicado del todo por causa cardíaca o sobrecarga, y PEEP o CPAP de al menos 5 cmH₂O. La definición global de 2024 admite también oxígeno nasal de alto flujo desde 30 L/min y SpO₂/FiO₂.</span></p>
+<p class="note" style="margin-top:10px" data-t="c_g">Los puntos de corte son iguales en mujeres y hombres, pero la ventilación recibida no: en LUNG SAFE, ellas recibieron volúmenes por kilo más altos [3]. Calcula el volumen con la talla medida.</p>
+<details class="note" style="margin-top:12px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600" data-t="c_s">Fuentes y corrección por altitud</summary><ol style="padding-left:1.3em"><li>ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, Thompson BT, et al. Acute respiratory distress syndrome: the Berlin Definition. JAMA. 2012;307(23):2526-33. PMID: 22797452.</li><li>Matthay MA, Arabi Y, Arroliga AC, et al. A New Global Definition of Acute Respiratory Distress Syndrome. Am J Respir Crit Care Med. 2024;209(1):37-47. PMID: 37487152.</li><li>McNicholas BA, Madotto F, Pham T, et al. Demographics, management and outcome of females and males with acute respiratory distress syndrome in the LUNG SAFE prospective cohort study. Eur Respir J. 2019;54(4):1900609. PMID: 31346004.</li></ol><p data-t="c_co">Por encima de 1.000 m, Berlín multiplica la PaFi por la presión barométrica dividida entre 760. Aquí la presión se estima a partir de la altitud con la atmósfera estándar; la medida en tu centro es más fiable.</p></details>
 </div></section>
 
 <style>
-#generador{background:var(--soft)}.op{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
-.op button{min-height:46px;padding:8px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:500}.op button[aria-pressed=true]{background:#083b78;border-color:var(--azul);color:#fff;font-weight:600}
-textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);display:block;margin:8px 0}
-#res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}@media(max-width:860px){#res{grid-template-columns:minmax(0,1fr)}}
-#res article{background:var(--bg);border-radius:12px;padding:20px;overflow-wrap:anywhere}#res ol{padding-left:1.3em;margin:12px 0}#res li{margin-bottom:6px}.crit{color:var(--rosa);font-weight:600}
+#ia{background:var(--soft)}#ia .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}@media(max-width:760px){#ia .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="generador"><div class="in">
-<h2>El mismo caso, en tres idiomas y con tus recursos</h2>
-<p class="lead">Elige un caso y lo que tienes a mano. La IA propone un abordaje en español, francés e inglés para discutirlo con tu adjunto.</p>
-<p class="note" style="margin:14px 0 24px"><b class="est">Uso docente.</b> El texto lo genera una IA y nadie lo ha revisado. No lo uses para tratar a un paciente y no escribas datos que permitan identificar a nadie.</p>
-<b>Caso clínico</b><div class="op" id="casos"></div>
-<label for="caso"><b>Descripción</b> (puedes editarla)</label><textarea id="caso" rows="4" maxlength="1500"></textarea>
-<b style="display:block;margin-top:18px">Recursos</b><div class="op" id="niv"></div>
-<button class="btn" id="go">Generar abordaje</button><p id="gmsg" role="status" style="margin-top:12px"></p>
-<div id="res"></div>
+<section class="band" id="ia"><div class="in"><div>
+<h2 data-t="ia_h"></h2><p class="lead" data-t="ia_p"></p>
+<a class="btn" style="margin-top:24px" href="https://www.elna.health/" target="_blank" rel="noopener" data-t="ia_b"></a></div>
+<div><p class="note"><b class="est" data-t="ia_a"></b> <span data-t="ia_n"></span></p><p class="note" style="margin-top:12px" data-t="ia_i"></p></div>
 </div></section>
 
 <style>
@@ -105,56 +96,226 @@ textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:8px;
 .uni .n{font-size:96px;line-height:.9;font-weight:900;color:#8fd0ff}.uni input{width:100%;min-height:50px;border-radius:8px;border:2px solid #8fd0ff;background:#fff;color:#141414;padding:10px 14px;margin:8px 0 12px}.uni a{color:#b9e0ff}.uni dl{margin:0;display:grid;gap:14px}.uni dt{font-weight:800}.uni dd{margin:0;color:#cfe6fa}
 </style>
 <section class="band uni" id="unete"><div class="in"><div>
-<p class="n">20</p><h2>plazas fundadoras para residentes</h2>
-<p class="lead">De cualquier especialidad y país. A cambio de al menos un recurso revisado al año, tienes voz en la dirección de Medxico.</p>
-<form id="join" style="margin-top:22px;max-width:440px"><label for="email">Tu correo</label><input id="email" type="email" required autocomplete="email" placeholder="nombre@hospital.org"><button class="btn">Pedir una plaza</button><p id="jmsg" role="status" style="margin-top:12px"></p></form>
-</div><dl>
-<div><dt>Disponible hoy</dt><dd>Protocolos en español. Generador en español, francés e inglés.</dd></div>
-<div><dt>Previsto para 2027</dt><dd>Árabe, ruso y suajili.</dd></div>
-<div><dt>Previsto para 2028</dt><dd>Chino, japonés y coreano.</dd></div>
-<div><dt>Idiomas frontera, sin fecha</dt><dd>Nuer, dinka, maya y náhuatl, con hablantes nativos.</dd></div>
-<div><dt>Siempre</dt><dd>Acceso gratuito, sin publicidad y sin venta de datos.</dd></div>
-</dl></div></section>
+<p class="n">20</p><h2 data-t="u_h">plazas fundadoras para residentes</h2>
+<p class="lead" data-t="u_p">De cualquier especialidad y país. A cambio de al menos un recurso revisado al año, tienes voz en la dirección de Medxico.</p>
+<form id="join" style="margin-top:22px;max-width:440px"><label for="email" data-t="u_c">Tu correo</label><input id="email" type="email" required autocomplete="email"><button class="btn" data-t="u_b">Pedir una plaza</button><p id="jmsg" role="status" style="margin-top:12px"></p></form>
+</div><dl id="dl"></dl></div></section>
 <footer class="band" style="padding-block:28px"><div class="in note" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between"><span>© 2026 Medxico A.C.</span><a href="mailto:zamvego@gmail.com">zamvego@gmail.com</a></div></footer>
 
 <script>
 {
 // Pega aquí el ID de Formspree para recibir solicitudes. Mientras esté vacío, el formulario abre el correo.
 const FORMSPREE='';
+const T={
+es:{
+n_p:"Protocolos",
+n_ia:"IA clínica",
+n_u:"Únete",
+h1:"Protocolos para el hospital que tienes, no para el ideal",
+lead:"Recursos clínicos abiertos, escritos por residentes. Explican qué hacer con todo el material, con parte de él y con casi nada.",
+c1:"Ver el protocolo",
+c2:"Calcular la PaFi",
+hel:[["UCI completa", "broncoscopio, ECMO"], ["Hospital intermedio", "ventilador, vasopresores"], ["Campo", "manos, ojos y poco más"]],
+p_h:"Un protocolo listo para leer y criticar",
+p_p:"Es un borrador público: está escrito, pero el Comité Científico de Medxico todavía no lo ha revisado. No sustituye el protocolo de tu centro.",
+f_h:"Saturación venosa y fórmula de Fick",
+f_p:"DO₂, VO₂, extracción, ΔpCO₂ y patrones según el tipo de shock.",
+f_v:"PDF en español · versión 1.0, 30 de julio de 2026",
+f_e:"Pendiente de revisión",
+pdf:"Abrir PDF",
+pr:"En preparación",
+prep:["Vía aérea", "Shock séptico", "Ventilación protectora en el SDRA", "Fracaso renal y técnicas continuas", "Fórmula Bellvitge de peso ideal", "Medicina humanitaria"],
+c_h:"Calculadora PaFi",
+c_p:"PaO₂ dividida entre FiO₂, con los puntos de corte de la definición de Berlín.",
+c_pa:"PaO₂, en mmHg",
+c_fi:"FiO₂, en %",
+c_al:"Altitud, en metros (opcional, a partir de 1.000)",
+gr:["Rango de SDRA grave", "Rango de SDRA moderado", "Rango de SDRA leve", "Por encima del umbral de SDRA"],
+er:["Revisa la PaO₂: entre 20 y 700 mmHg", "Revisa la FiO₂: entre 21 y 100 %", "Revisa la altitud: entre 0 y 6000 m"],
+cor:"corregida, con # mmHg estimados",
+c_a:"Un número no diagnostica un SDRA.",
+c_n:"Berlín exige además inicio en una semana o menos, opacidades bilaterales, edema no explicado del todo por causa cardíaca o sobrecarga, y PEEP o CPAP de al menos 5 cmH₂O. La definición global de 2024 admite también oxígeno nasal de alto flujo desde 30 L/min y SpO₂/FiO₂.",
+c_g:"Los puntos de corte son iguales en mujeres y hombres, pero la ventilación recibida no: en LUNG SAFE, ellas recibieron volúmenes por kilo más altos [3]. Calcula el volumen con la talla medida.",
+c_s:"Fuentes y corrección por altitud",
+c_co:"Por encima de 1.000 m, Berlín multiplica la PaFi por la presión barométrica dividida entre 760. Aquí la presión se estima a partir de la altitud con la atmósfera estándar; la medida en tu centro es más fiable.",
+ia_h:"¿Una duda clínica? Pregúntale a Elna",
+ia_p:"Elna Health es una plataforma externa de IA que responde preguntas clínicas a partir de publicaciones y guías.",
+ia_b:"Abrir Elna Health",
+ia_a:"Comprueba siempre la fuente.",
+ia_n:"La propia Elna avisa de que no está validada clínicamente y de que puede dar información inexacta o incompleta. Es para profesionales sanitarios. No escribas datos que permitan identificar a un paciente.",
+ia_i:"Elna Health es independiente de Medxico. No hay acuerdo ni patrocinio entre ambas.",
+u_h:"plazas fundadoras para residentes",
+u_p:"De cualquier especialidad y país. A cambio de al menos un recurso revisado al año, tienes voz en la dirección de Medxico.",
+u_c:"Tu correo",
+u_b:"Pedir una plaza",
+paso:"Falta un paso: envíanos un correo a # con tu especialidad y tu país.",
+ok:"Solicitud recibida. Te escribiremos pronto.",
+ko:"No se ha podido enviar. Escríbenos a zamvego@gmail.com.",
+mail:["Plaza fundadora en Medxico", "Quiero pedir una plaza fundadora. Mi correo: "],
+dl:[["Disponible hoy", "Web y calculadora en español, catalán, francés e inglés. Protocolo en español."], ["Previsto para 2027", "Árabe, ruso y suajili."], ["Previsto para 2028", "Chino, japonés y coreano."], ["Idiomas frontera, sin fecha", "Nuer, dinka, maya y náhuatl, con hablantes nativos."], ["Siempre", "Acceso gratuito, sin publicidad y sin venta de datos."]]},
+ca:{
+n_p:"Protocols",
+n_ia:"IA clínica",
+n_u:"Participa",
+h1:"Protocols per a l'hospital que tens, no per a l'ideal",
+lead:"Recursos clínics oberts, escrits per residents. Expliquen què fer amb tot el material, amb una part i amb gairebé res.",
+c1:"Veure el protocol",
+c2:"Calcular la PaFi",
+hel:[["UCI completa", "broncoscopi, ECMO"], ["Hospital intermedi", "ventilador, vasopressors"], ["Terreny", "mans, ulls i poca cosa més"]],
+p_h:"Un protocol a punt per llegir i criticar",
+p_p:"És un esborrany públic: està escrit, però el Comitè Científic de Medxico encara no l’ha revisat. No substitueix el protocol del teu centre.",
+f_h:"Saturació venosa i fórmula de Fick",
+f_p:"DO₂, VO₂, extracció, ΔpCO₂ i patrons segons el tipus de xoc.",
+f_v:"PDF en castellà · versió 1.0, 30 de juliol de 2026",
+f_e:"Pendent de revisió",
+pdf:"Obrir el PDF",
+pr:"En preparació",
+prep:["Via aèria", "Xoc sèptic", "Ventilació protectora en la SDRA", "Fracàs renal i tècniques contínues", "Fórmula Bellvitge de pes ideal", "Medicina humanitària"],
+c_h:"Calculadora PaFi",
+c_p:"PaO₂ dividida entre FiO₂, amb els punts de tall de la definició de Berlín.",
+c_pa:"PaO₂, en mmHg",
+c_fi:"FiO₂, en %",
+c_al:"Altitud, en metres (opcional, a partir de 1.000)",
+gr:["Rang de SDRA greu", "Rang de SDRA moderada", "Rang de SDRA lleu", "Per sobre del llindar de SDRA"],
+er:["Revisa la PaO₂: entre 20 i 700 mmHg", "Revisa la FiO₂: entre 21 i 100 %", "Revisa l’altitud: entre 0 i 6000 m"],
+cor:"corregida, amb # mmHg estimats",
+c_a:"Un número no diagnostica una SDRA.",
+c_n:"Berlín exigeix també inici en una setmana o menys, opacitats bilaterals, edema no explicat del tot per causa cardíaca o sobrecàrrega, i PEEP o CPAP d’almenys 5 cmH₂O. La definició global del 2024 també admet oxigen nasal d’alt flux des de 30 L/min i SpO₂/FiO₂.",
+c_g:"Els punts de tall són iguals en dones i homes, però la ventilació rebuda no: a LUNG SAFE, elles van rebre volums per quilo més alts [3]. Calcula el volum amb la talla mesurada.",
+c_s:"Fonts i correcció per altitud",
+c_co:"Per sobre de 1.000 m, Berlín multiplica la PaFi per la pressió baromètrica dividida entre 760. Aquí la pressió s’estima a partir de l’altitud amb l’atmosfera estàndard; la mesurada al teu centre és més fiable.",
+ia_h:"Un dubte clínic? Pregunta a l’Elna",
+ia_p:"Elna Health és una plataforma externa d’IA que respon preguntes clíniques a partir de publicacions i guies.",
+ia_b:"Obrir Elna Health",
+ia_a:"Comprova sempre la font.",
+ia_n:"La mateixa Elna avisa que no està validada clínicament i que pot donar informació inexacta o incompleta. És per a professionals sanitaris. No escriguis dades que permetin identificar un pacient.",
+ia_i:"Elna Health és independent de Medxico. No hi ha acord ni patrocini entre totes dues.",
+u_h:"places fundadores per a residents",
+u_p:"De qualsevol especialitat i país. A canvi d’almenys un recurs revisat l’any, tens veu en la direcció de Medxico.",
+u_c:"El teu correu",
+u_b:"Demanar una plaça",
+paso:"Falta un pas: envia’ns un correu a # amb la teva especialitat i el teu país.",
+ok:"Sol·licitud rebuda. T’escriurem aviat.",
+ko:"No s’ha pogut enviar. Escriu-nos a zamvego@gmail.com.",
+mail:["Plaça fundadora a Medxico", "Vull demanar una plaça fundadora. El meu correu: "],
+dl:[["Disponible avui", "Web i calculadora en castellà, català, francès i anglès. Protocol en castellà."], ["Previst per al 2027", "Àrab, rus i suahili."], ["Previst per al 2028", "Xinès, japonès i coreà."], ["Llengües frontera, sense data", "Nuer, dinka, maia i nàhuatl, amb parlants nadius."], ["Sempre", "Accés gratuït, sense publicitat i sense venda de dades."]]},
+fr:{
+n_p:"Protocoles",
+n_ia:"IA clinique",
+n_u:"Rejoindre",
+h1:"Des protocoles pour l’hôpital que vous avez, pas pour l’hôpital idéal",
+lead:"Des ressources cliniques ouvertes, écrites par des internes. Que faire avec tout le matériel, avec une partie, ou avec presque rien.",
+c1:"Voir le protocole",
+c2:"Calculer le P/F",
+hel:[["Réa complète", "bronchoscope, ECMO"], ["Hôpital intermédiaire", "ventilateur, vasopresseurs"], ["Terrain", "mains, yeux et peu d’autre"]],
+p_h:"Un protocole à lire et à critiquer",
+p_p:"C’est un brouillon public : il est rédigé, mais le Comité scientifique de Medxico ne l’a pas encore relu. Il ne remplace pas le protocole de votre établissement.",
+f_h:"Saturation veineuse et formule de Fick",
+f_p:"DO₂, VO₂, extraction, ΔpCO₂ et profils selon le type de choc.",
+f_v:"PDF en espagnol · version 1.0, 30 juillet 2026",
+f_e:"En attente de relecture",
+pdf:"Ouvrir le PDF",
+pr:"En préparation",
+prep:["Voies aériennes", "Choc septique", "Ventilation protectrice dans le SDRA", "Insuffisance rénale et épuration continue", "Formule Bellvitge du poids idéal", "Médecine humanitaire"],
+c_h:"Calculateur P/F",
+c_p:"PaO₂ divisée par FiO₂, avec les seuils de la définition de Berlin.",
+c_pa:"PaO₂, en mmHg",
+c_fi:"FiO₂, en %",
+c_al:"Altitude, en mètres (facultatif, à partir de 1 000)",
+gr:["Zone de SDRA sévère", "Zone de SDRA modéré", "Zone de SDRA léger", "Au-dessus du seuil de SDRA"],
+er:["Vérifiez la PaO₂ : entre 20 et 700 mmHg", "Vérifiez la FiO₂ : entre 21 et 100 %", "Vérifiez l’altitude : entre 0 et 6000 m"],
+cor:"corrigé, avec # mmHg estimés",
+c_a:"Un chiffre ne fait pas le diagnostic de SDRA.",
+c_n:"Berlin exige aussi un début datant d’une semaine au plus, des opacités bilatérales, un œdème non entièrement expliqué par une cause cardiaque ou une surcharge, et une PEP ou CPAP d’au moins 5 cmH₂O. La définition mondiale de 2024 admet aussi l’oxygène nasal à haut débit à partir de 30 L/min et le rapport SpO₂/FiO₂.",
+c_g:"Les seuils sont les mêmes chez les femmes et les hommes, mais pas la ventilation reçue : dans LUNG SAFE, les femmes ont reçu des volumes par kilo plus élevés [3]. Calculez le volume avec la taille mesurée.",
+c_s:"Sources et correction selon l’altitude",
+c_co:"Au-dessus de 1 000 m, Berlin multiplie le rapport P/F par la pression barométrique divisée par 760. Ici, la pression est estimée à partir de l’altitude avec l’atmosphère standard ; celle mesurée dans votre établissement est plus fiable.",
+ia_h:"Une question clinique ? Demandez à Elna",
+ia_p:"Elna Health est une plateforme d’IA externe qui répond à des questions cliniques à partir de publications et de recommandations.",
+ia_b:"Ouvrir Elna Health",
+ia_a:"Vérifiez toujours la source.",
+ia_n:"Elna précise elle-même qu’elle n’est pas validée cliniquement et qu’elle peut donner des informations inexactes ou incomplètes. Elle s’adresse aux professionnels de santé. N’y saisissez aucune donnée permettant d’identifier un patient.",
+ia_i:"Elna Health est indépendante de Medxico. Aucun accord ni parrainage ne les lie.",
+u_h:"places de fondateurs pour les internes",
+u_p:"Toutes spécialités, tous pays. En échange d’au moins une ressource relue par an, vous avez voix dans la direction de Medxico.",
+u_c:"Votre e-mail",
+u_b:"Demander une place",
+paso:"Encore une étape : écrivez-nous à # en indiquant votre spécialité et votre pays.",
+ok:"Demande reçue. Nous vous écrirons bientôt.",
+ko:"Envoi impossible. Écrivez-nous à zamvego@gmail.com.",
+mail:["Place de fondateur chez Medxico", "Je souhaite demander une place de fondateur. Mon e-mail : "],
+dl:[["Disponible aujourd’hui", "Site et calculateur en espagnol, catalan, français et anglais. Protocole en espagnol."], ["Prévu pour 2027", "Arabe, russe et swahili."], ["Prévu pour 2028", "Chinois, japonais et coréen."], ["Langues frontières, sans date", "Nuer, dinka, maya et nahuatl, avec des locuteurs natifs."], ["Toujours", "Accès gratuit, sans publicité ni vente de données."]]},
+en:{
+n_p:"Protocols",
+n_ia:"Clinical AI",
+n_u:"Join",
+h1:"Protocols for the hospital you have, not the ideal one",
+lead:"Open clinical resources written by residents. What to do with all the equipment, with some of it, and with almost none.",
+c1:"See the protocol",
+c2:"Calculate P/F",
+hel:[["Full ICU", "bronchoscope, ECMO"], ["Mid-level hospital", "ventilator, vasopressors"], ["Field", "hands, eyes, little else"]],
+p_h:"One protocol, ready to read and criticise",
+p_p:"This is a public draft: it is written, but the Medxico Scientific Committee has not reviewed it yet. It does not replace your hospital’s protocol.",
+f_h:"Venous saturation and the Fick equation",
+f_p:"DO₂, VO₂, extraction, ΔpCO₂ and patterns by type of shock.",
+f_v:"PDF in Spanish · version 1.0, 30 July 2026",
+f_e:"Awaiting review",
+pdf:"Open PDF",
+pr:"In preparation",
+prep:["Airway", "Septic shock", "Protective ventilation in ARDS", "Kidney failure and continuous therapies", "Bellvitge ideal weight formula", "Humanitarian medicine"],
+c_h:"P/F ratio calculator",
+c_p:"PaO₂ divided by FiO₂, with the Berlin definition cut-offs.",
+c_pa:"PaO₂, in mmHg",
+c_fi:"FiO₂, in %",
+c_al:"Altitude, in metres (optional, above 1,000)",
+gr:["Severe ARDS range", "Moderate ARDS range", "Mild ARDS range", "Above the ARDS threshold"],
+er:["Check PaO₂: between 20 and 700 mmHg", "Check FiO₂: between 21 and 100%", "Check altitude: between 0 and 6000 m"],
+cor:"corrected, with # mmHg estimated",
+c_a:"A number does not diagnose ARDS.",
+c_n:"Berlin also requires onset within one week, bilateral opacities, oedema not fully explained by cardiac failure or fluid overload, and PEEP or CPAP of at least 5 cmH₂O. The 2024 global definition also accepts high-flow nasal oxygen from 30 L/min and SpO₂/FiO₂.",
+c_g:"The cut-offs are the same for women and men, but the ventilation delivered is not: in LUNG SAFE, women received higher volumes per kilogram [3]. Calculate the volume from measured height.",
+c_s:"Sources and altitude correction",
+c_co:"Above 1,000 m, Berlin multiplies P/F by barometric pressure divided by 760. Here pressure is estimated from altitude using the standard atmosphere; the value measured at your hospital is more reliable.",
+ia_h:"A clinical question? Ask Elna",
+ia_p:"Elna Health is an external AI platform that answers clinical questions using publications and guidelines.",
+ia_b:"Open Elna Health",
+ia_a:"Always check the source.",
+ia_n:"Elna itself warns that it is not clinically validated and may give inaccurate or incomplete information. It is for healthcare professionals. Do not enter anything that could identify a patient.",
+ia_i:"Elna Health is independent of Medxico. There is no agreement or sponsorship between them.",
+u_h:"founding seats for residents",
+u_p:"Any specialty, any country. In return for at least one reviewed resource a year, you have a say in how Medxico is run.",
+u_c:"Your email",
+u_b:"Request a seat",
+paso:"One more step: email us at # with your specialty and country.",
+ok:"Request received. We will write to you soon.",
+ko:"Could not send. Email us at zamvego@gmail.com.",
+mail:["Founding seat at Medxico", "I would like to request a founding seat. My email: "],
+dl:[["Available today", "Website and calculator in Spanish, Catalan, French and English. Protocol in Spanish."], ["Planned for 2027", "Arabic, Russian and Swahili."], ["Planned for 2028", "Chinese, Japanese and Korean."], ["Frontier languages, no date", "Nuer, Dinka, Maya and Nahuatl, with native speakers."], ["Always", "Free access, no advertising, no sale of data."]]}};
+let g='es';try{g=localStorage.getItem('medxico-lang')||navigator.language.slice(0,2)}catch{}if(!T[g])g='es';const t=k=>T[g][k];
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Hélice
-{const X=(y,s)=>150+s*92*Math.cos(y/62),pts=s=>Array.from({length:81},(_,i)=>{const y=i*5;return`${i?'L':'M'}${X(y,s).toFixed(1)} ${y}`}).join('');
-const sal=[[62,'UCI completa','broncoscopio, ECMO'],[195,'Hospital intermedio','ventilador, vasopresores'],[328,'Campo','manos, ojos y poco más']];
+const helice=()=>{const X=(y,s)=>150+s*92*Math.cos(y/62),pts=s=>Array.from({length:81},(_,i)=>{const y=i*5;return`${i?'L':'M'}${X(y,s).toFixed(1)} ${y}`}).join('');
+const sal=t('hel').map((x,i)=>[[62,195,328][i],...x]);
 let g='';for(let y=8;y<400;y+=19)g+=`<path d="M${X(y,1)} ${y}H${X(y,-1)}" stroke="#0a2540" stroke-opacity=".28" stroke-width="5"/>`;
 for(const[y,a,b]of sal)g+=`<path d="M${Math.min(X(y,1),X(y,-1))} ${y}H282" stroke="#0a2540" stroke-width="6" stroke-linecap="round"/><text x="294" y="${y-1}" font-size="22" font-weight="800">${a}</text><text x="294" y="${y+20}" font-size="16.5">${b}</text>`;
 $('hel').innerHTML=`<g fill="#0a2540" font-family="Archivo,sans-serif">${g}<path d="${pts(1)}" fill="none" stroke="#0b5fc4" stroke-width="17"/><path d="${pts(-1)}" fill="none" stroke="#5db4f5" stroke-width="17"/></g>`}
 // PaFi
-{const num=i=>{const v=$(i).value.trim().replace(',','.');return v===''?NaN:+v},B=[[100,'Rango de SDRA grave','#ff9a9a'],[200,'Rango de SDRA moderado','#ffb87d'],[300,'Rango de SDRA leve','#ffd54a'],[1/0,'Por encima del umbral de SDRA','#a9d8ff']];
+let calcula;
+{const num=i=>{const v=$(i).value.trim().replace(',','.');return v===''?NaN:+v},B=[[100,0,'#ff9a9a'],[200,1,'#ffb87d'],[300,2,'#ffd54a'],[1/0,3,'#a9d8ff']];
 const calc=()=>{const pa=num('pa'),alt=num('alt');let fi=num('fi');if(fi>0&&fi<=1)fi*=100;
-const mal=!(pa>=20&&pa<=700)?'Revisa la PaO₂: entre 20 y 700 mmHg':!(fi>=21&&fi<=100)?'Revisa la FiO₂: entre 21 y 100 %':$('alt').value.trim()&&!(alt>=0&&alt<=6000)?'Revisa la altitud: entre 0 y 6000 m':'';
+const mal=!(pa>=20&&pa<=700)?t('er')[0]:!(fi>=21&&fi<=100)?t('er')[1]:$('alt').value.trim()&&!(alt>=0&&alt<=6000)?t('er')[2]:'';
 $('pm').hidden=!!mal;$('pcor').textContent='';if(mal){$('pv').textContent='–';$('pb').textContent=mal;$('pb').style.color='#ffd54a';return}
-let v=pa/(fi/100);if(alt>1000){const p=760*(1-2.25577e-5*alt)**5.25588;v*=p/760;$('pcor').textContent=`corregida, con ${Math.round(p)} mmHg estimados`}
-v=Math.round(v*1e6)/1e6;const b=B.find(x=>v<=x[0]);const n=Math.round(v);$('pv').textContent=[100,200,300].includes(n)&&Math.abs(v-n)>1e-9?(v>n?Math.ceil(v*10)/10:Math.floor(v*10)/10).toLocaleString('es'):n;$('pb').textContent=b[1];$('pb').style.color=b[2];$('pm').style.left=Math.min(v,500)/5+'%'};
+let v=pa/(fi/100);if(alt>1000){const p=760*(1-2.25577e-5*alt)**5.25588;v*=p/760;$('pcor').textContent=t('cor').replace('#',Math.round(p))}
+v=Math.round(v*1e6)/1e6;const b=B.find(x=>v<=x[0]);const n=Math.round(v);$('pv').textContent=[100,200,300].includes(n)&&Math.abs(v-n)>1e-9?(v>n?Math.ceil(v*10)/10:Math.floor(v*10)/10).toLocaleString(g):n;$('pb').textContent=t('gr')[b[1]];$('pb').style.color=b[2];$('pm').style.left=Math.min(v,500)/5+'%'};
 for(const i of['pa','fi','alt'])$(i).oninput=calc;
-$('pafi').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const i=b.dataset.f,[lo,hi]=i==='pa'?[20,700]:[21,100];let v=num(i);if(i==='fi'&&v>0&&v<=1)v*=100;if(isNaN(v))v=i==='pa'?80:50;const d=+b.dataset.d;v=i==='fi'&&v===21&&d>0?25:v+d;$(i).value=Math.round(Math.max(lo,Math.min(hi,v))*10)/10;calc()});calc()}
-// Generador
-const CASOS=[['SDRA','Paciente intubado en urgencias. PaO₂/FiO₂ menor de 100, PEEP 12 cmH₂O, infiltrados bilaterales. Día 2 de ventilación mecánica por neumonía comunitaria grave. Compliance 18 mL/cmH₂O.'],['Shock séptico','PAM menor de 65 mmHg tras 30 mL/kg de cristaloides. Lactato 4,2 mmol/L. Foco pulmonar probable. Temperatura 39,8 °C, leucocitos 22.000. Hemocultivos en curso.'],['Bajo gasto posoperatorio','Primer día tras cirugía cardíaca. Índice cardíaco 1,8 L/min/m², PAM 58 mmHg, PVC 18 mmHg. Noradrenalina 0,3 mcg/kg/min sin respuesta. Cardiomegalia y edema en la radiografía.'],['Fracaso renal agudo','KDIGO 3. Oliguria menor de 0,3 mL/kg/h durante 24 h. Urea 180 mg/dL, creatinina 6,2 mg/dL, potasio 6,1 mmol/L, acidosis metabólica.']];
-const NIV=[['full','UCI completa'],['intermediate','Hospital intermedio'],['limited','Campo']];let ci=0,ni='intermediate';
-const pinta=()=>{$('casos').innerHTML=CASOS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ci}">${c[0]}</button>`).join('');$('niv').innerHTML=NIV.map(n=>`<button type="button" data-n="${n[0]}" aria-pressed="${n[0]===ni}">${n[1]}</button>`).join('')};
-$('casos').onclick=e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.i;$('caso').value=CASOS[ci][1];pinta()}};
-$('niv').onclick=e=>{const b=e.target.closest('button');if(b){ni=b.dataset.n;pinta()}};
-$('caso').oninput=()=>{ci=-1;pinta()};
-$('go').onclick=async()=>{const s=$('caso').value.trim();if(!s){$('gmsg').textContent='Describe un caso primero.';return}
-$('go').disabled=true;$('res').innerHTML='';$('gmsg').textContent='Generando en tres idiomas. Puede tardar unos segundos.';
-const r=await Promise.all([['ES','Español'],['FR','Français'],['EN','English']].map(async([lang,n])=>{try{const q=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:s,resourceLevel:ni,lang})});if(!q.ok)throw 0;const d=await q.json();
-return`<article lang="${lang.toLowerCase()}"><p class="note">${n}</p><h3>${E(d.title)}</h3><p style="margin-top:8px">${E(d.assessment)}</p><ol>${(Array.isArray(d.steps)?d.steps:[]).map(x=>`<li>${E(x)}</li>`).join('')}</ol><p class="crit">${E(d.critical)}</p><p style="margin-top:8px">${E(d.resourceNote)}</p></article>`}catch{return''}}));
-const ok=r.filter(Boolean).length;$('res').innerHTML=r.join('');$('go').disabled=false;
-$('gmsg').textContent=ok===3?'Borrador de IA, sin revisar.':ok?'Borrador de IA, sin revisar. Algún idioma ha fallado: vuelve a intentarlo.':/medxico/.test(location.hostname)?'No se ha podido generar. Inténtalo de nuevo en unos minutos.':'Vista previa: el generador solo responde en medxico.mx.'};
-$('caso').value=CASOS[0][1];pinta();
+$('pafi').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const i=b.dataset.f,[lo,hi]=i==='pa'?[20,700]:[21,100];let v=num(i);if(i==='fi'&&v>0&&v<=1)v*=100;if(isNaN(v))v=i==='pa'?80:50;const d=+b.dataset.d;v=i==='fi'&&v===21&&d>0?25:v+d;$(i).value=Math.round(Math.max(lo,Math.min(hi,v))*10)/10;calc()});calcula=calc}
 // Solicitudes
 $('join').onsubmit=async e=>{e.preventDefault();const m=$('email').value.trim(),o=$('jmsg');
-if(!FORMSPREE){const u='mailto:zamvego@gmail.com?subject='+encodeURIComponent('Plaza fundadora en Medxico')+'&body='+encodeURIComponent('Quiero pedir una plaza fundadora. Mi correo: '+m);o.innerHTML=`Falta un paso: envíanos un correo a <a href="${E(u)}">zamvego@gmail.com</a> con tu especialidad y tu país.`;return}
-try{const r=await fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:m,source:'medxico.mx'})});if(!r.ok)throw 0;o.textContent='Solicitud recibida. Te escribiremos pronto.';e.target.reset()}catch{o.textContent='No se ha podido enviar. Escríbenos a zamvego@gmail.com.'}};
+if(!FORMSPREE){const u='mailto:zamvego@gmail.com?subject='+encodeURIComponent(t('mail')[0])+'&body='+encodeURIComponent(t('mail')[1]+m);o.innerHTML=t('paso').replace('#',`<a href="${E(u)}">zamvego@gmail.com</a>`);return}
+try{const r=await fetch('https://formspree.io/f/'+FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:m,source:'medxico.mx'})});if(!r.ok)throw 0;o.textContent=t('ok');e.target.reset()}catch{o.textContent=t('ko')}};
+// Idioma
+const idioma=()=>{document.documentElement.lang=g;for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
+$('prep').innerHTML=t('prep').map(x=>`<li>${x}</li>`).join('');$('dl').innerHTML=t('dl').map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');$('jmsg').textContent='';helice();calcula()};
+$('lang').value=g;$('lang').onchange=()=>{g=$('lang').value;try{localStorage.setItem('medxico-lang',g)}catch{}idioma()};idioma();
 }
 </script>
 </body></html>
